@@ -3,38 +3,38 @@
   "title": "ギャラリー",
   "images": [
     {
-      "url": "https://imgbp.hotp.jp/CSP/IMG_SRC/04/13/B152470413/B152470413.jpg?impolicy=HPB_policy_default&w=800&h=600",
+      "url": "./pictures/Interior-image-1.jpg",
       "alt": "サロン内装",
-      "instagram": "FILMING"
+      "instagram": "https://www.instagram.com/p/DgKGlxqT5-C/"
     },
     {
-      "url": "https://imgbp.hotp.jp/CSP/IMG_SRC/51/62/B183245162/B183245162.jpg?impolicy=HPB_policy_default&w=600&h=450",
+      "url": "./pictures/sia-hair-ladies-model-1.jpg",
       "alt": "カットの様子",
-      "instagram": "FILMING"
+      "instagram": "https://www.instagram.com/p/DgIHO7CTzhM/"
     },
     {
-      "url": "https://imgbp.hotp.jp/CSP/IMG_SRC/18/42/B055481842/B055481842.jpg?impolicy=HPB_policy_default&w=600&h=450",
+      "url": "./pictures/sia-hair-ladies-model-2.jpg",
       "alt": "カラーリングの様子",
-      "instagram": "FILMING"
+      "instagram": "https://www.instagram.com/p/DgNA10DzG6T/"
     },
     {
-      "url": "https://imgbp.hotp.jp/CSP/IMG_SRC/33/62/B205533362/B205533362.jpg?impolicy=HPB_policy_default&w=600&h=450",
+      "url": "./pictures/sia-hair-ladies-model-3.jpg",
       "alt": "スタイリングの様子",
+      "instagram": "https://www.instagram.com/p/DgIE6gmH4o8/?img_index=2"
+    },
+    {
+      "url": "./pictures/sia-hair-mens-model-1.jpg",
+      "alt": "メンズスタイル",
       "instagram": "FILMING"
     },
     {
-      "url": "https://imgbp.hotp.jp/CSP/IMG_SRC/07/14/B152470714/B152470714.jpg?impolicy=HPB_policy_default&w=600&h=450",
-      "alt": "トリートメントの様子",
-      "instagram": "FILMING"
-    },
-    {
-      "url": "https://imgbp.hotp.jp/CSP/IMG_SRC/34/20/B205533420/B205533420.jpg?impolicy=HPB_policy_default&w=600&h=450",
-      "alt": "ヘッドスパの様子",
-      "instagram": "FILMING"
+      "url": "./pictures/shampoo-bowl-1.jpg",
+      "alt": "ヘッドスパ",
+      "instagram": "https://www.instagram.com/p/DgC4_WbTFu1/"
     },
     {
       "url": "./pictures/index_hand01.png",
-      "alt": "メンズスタイル",
+      "alt": "ネイルデザイン",
       "instagram": "FILMING"
     }
   ]
