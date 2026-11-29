@@ -417,7 +417,7 @@ function renderHero() {
         <span>${escapeHtml(heroData.subtitle)}</span>
         ${escapeHtml(salonData.name)}
       </h1>
-      <p class="hero-tagline">${escapeHtml(heroData.tagline)}</p>
+      <p class="hero-tagline">${heroData.tagline || ''}</p>
       <div class="hero-buttons">
         <a href="${escapeHtml(getContactJumpHref())}" class="btn btn-primary">${escapeHtml(heroData.reserveBtnText)}</a>
         <a href="#menu" class="btn btn-outline">${escapeHtml(heroData.menuBtnText)}</a>
