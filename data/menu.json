@@ -742,38 +742,10 @@
       ]
     },
     {
-      "id": "hair",
-      "name": "Hair",
-      "icon": "💇",
-      "items": [
-        {
-          "id": "hair_notice",
-          "name": "HairメニューはHot Pepper掲載なし",
-          "description": "現在、Hot Pepper BeautyにはHair単独カテゴリの掲載がありません。最新のヘアメニューはカット・カラー・パーマ・縮毛矯正・トリートメント・ヘッドスパをご覧ください。",
-          "price": "0",
-          "duration": null,
-          "popular": false,
-          "source": "Hot Pepper Beauty",
-          "priceLabel": "掲載なし"
-        }
-      ]
-    },
-    {
       "id": "eyelash",
       "name": "Eyelash",
       "icon": "👁️",
-      "items": [
-        {
-          "id": "eyelash_notice",
-          "name": "EyelashメニューはHot Pepper掲載なし",
-          "description": "指定されたアイラッシュ・ネイル掲載ページには、現在ネイルのクーポン・メニューのみ掲載されています。",
-          "price": "0",
-          "duration": null,
-          "popular": false,
-          "source": "Hot Pepper Beauty（アイラッシュ・ネイル）",
-          "priceLabel": "掲載なし"
-        }
-      ]
+      "items": []
     },
     {
       "id": "nail",
