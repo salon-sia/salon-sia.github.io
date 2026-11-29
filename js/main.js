@@ -595,7 +595,7 @@ async function renderMenuSection() {
     let panelsHtml = '';
     data.categories?.forEach((cat, catIndex) => {
       let rowsHtml = '';
-      cat.items?.forEach(item => {
+      cat.items?.filter(item => !String(item.name || '').includes('Hot Pepper掲載なし')).forEach(item => {
         const durationCell = item.duration !== null && item.duration !== undefined && item.duration !== ''
           ? `<td class="menu-item-duration">約${escapeHtml(item.duration)}分</td>`
           : '';

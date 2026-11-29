@@ -16,7 +16,7 @@
   "hero": {
     "subtitle": "Sia Total Beauty Salon",
     "tagline": "茅野エリア人気上位サロン☆口コミ4.9以上☆完全マンツーマン",
-    "backgroundImage": "https://imgbp.hotp.jp/CSP/IMG_SRC/70/57/B126357057/B126357057.jpg?impolicy=HPB_policy_default&w=1920&h=1080",
+    "backgroundImage": "./pictures/Interior-image-1.jpg",
     "reserveBtnText": "ご予約はこちら",
     "menuBtnText": "メニューを見る"
   },
