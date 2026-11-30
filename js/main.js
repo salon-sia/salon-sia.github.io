@@ -1612,7 +1612,7 @@ function renderFooter() {
         <div class="footer-brand">
           <span class="logo-main">${escapeHtml(salonData.name)}</span>
           <span class="logo-sub">${escapeHtml(salonData.nameSub)}</span>
-          <p>${escapeHtml(footerData.description)}</p>
+          ${sanitizeRichText(footerData.description)}
         </div>
 
         <div class="footer-col">
@@ -1702,4 +1702,67 @@ function escapeHtml(str) {
 
 function escapeHtmlWithLineBreaks(value) {
   return escapeHtml(String(value ?? '')).replace(/\r\n|\r|\n/g, '<br>');
+}
+
+/**
+ * Render owner-authored rich text from JSON while allowing only presentation
+ * markup. This keeps tags such as <p> and <br> functional without allowing
+ * scripts, event-handler attributes, or unsafe URL schemes into the footer.
+ */
+function sanitizeRichText(value) {
+  const template = document.createElement('template');
+  template.innerHTML = String(value ?? '');
+
+  const allowedTags = new Set(['P', 'BR', 'STRONG', 'EM', 'B', 'I', 'SMALL', 'SPAN', 'A']);
+  const allowedAnchorAttributes = new Set(['href', 'target', 'rel', 'title']);
+
+  const isSafeHref = href => {
+    const normalizedHref = String(href || '').trim();
+    if (!normalizedHref) return false;
+    if (normalizedHref.startsWith('#')) return true;
+
+    try {
+      const protocol = new URL(normalizedHref, document.baseURI).protocol;
+      return ['http:', 'https:', 'mailto:', 'tel:'].includes(protocol);
+    } catch {
+      return false;
+    }
+  };
+
+  const sanitizeNode = node => {
+    if (node.nodeType !== Node.ELEMENT_NODE) {
+      if (node.nodeType !== Node.TEXT_NODE) node.remove();
+      return;
+    }
+
+    if (!allowedTags.has(node.tagName)) {
+      const fragment = document.createDocumentFragment();
+      while (node.firstChild) fragment.appendChild(node.firstChild);
+      Array.from(fragment.childNodes).forEach(sanitizeNode);
+      node.replaceWith(fragment);
+      return;
+    }
+
+    Array.from(node.attributes).forEach(attribute => {
+      const attributeName = attribute.name.toLowerCase();
+      const isAllowedAnchorAttribute = node.tagName === 'A' && allowedAnchorAttributes.has(attributeName);
+      if (!isAllowedAnchorAttribute) node.removeAttribute(attribute.name);
+    });
+
+    if (node.tagName === 'A') {
+      const href = node.getAttribute('href');
+      if (href && !isSafeHref(href)) node.removeAttribute('href');
+
+      if (node.getAttribute('target') !== '_blank') {
+        node.removeAttribute('target');
+      } else {
+        node.setAttribute('rel', 'noopener noreferrer');
+      }
+    }
+
+    Array.from(node.children).forEach(sanitizeNode);
+  };
+
+  Array.from(template.content.children).forEach(sanitizeNode);
+  return template.innerHTML;
 }
