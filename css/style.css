@@ -406,6 +406,21 @@ section {
   pointer-events: none;
 }
 
+/* The logo in data/concept03.json must not receive the generic concept frame. */
+.concept-image:has(> img[src$="/pictures/sia-logo.jpg"]) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.concept-image:has(> img[src$="/pictures/sia-logo.jpg"])::before,
+.concept-image:has(> img[src$="/pictures/sia-logo.jpg"])::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 .concept-text .section-subtitle {
   text-align: left;
 }
