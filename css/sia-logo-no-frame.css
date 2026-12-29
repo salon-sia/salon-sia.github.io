@@ -1,0 +1,34 @@
+/* Sia logo: disable decorative frames and overlays at every viewport size. */
+img[src="https://salon-sia.github.io/pictures/sia-logo.jpg"],
+img[src$="/pictures/sia-logo.jpg"] {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* Cover the common figure/card wrappers used by responsive image components. */
+figure:has(> img[src="https://salon-sia.github.io/pictures/sia-logo.jpg"]),
+figure:has(> img[src$="/pictures/sia-logo.jpg"]),
+[class*="image-frame"]:has(img[src="https://salon-sia.github.io/pictures/sia-logo.jpg"]),
+[class*="image-frame"]:has(img[src$="/pictures/sia-logo.jpg"]),
+[class*="image-card"]:has(img[src="https://salon-sia.github.io/pictures/sia-logo.jpg"]),
+[class*="image-card"]:has(img[src$="/pictures/sia-logo.jpg"]) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+figure:has(> img[src="https://salon-sia.github.io/pictures/sia-logo.jpg"])::before,
+figure:has(> img[src="https://salon-sia.github.io/pictures/sia-logo.jpg"])::after,
+figure:has(> img[src$="/pictures/sia-logo.jpg"])::before,
+figure:has(> img[src$="/pictures/sia-logo.jpg"])::after,
+[class*="image-frame"]:has(img[src$="/pictures/sia-logo.jpg"])::before,
+[class*="image-frame"]:has(img[src$="/pictures/sia-logo.jpg"])::after,
+[class*="image-card"]:has(img[src$="/pictures/sia-logo.jpg"])::before,
+[class*="image-card"]:has(img[src$="/pictures/sia-logo.jpg"])::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Keep the logo unobstructed even when a generic hover overlay is present. */
